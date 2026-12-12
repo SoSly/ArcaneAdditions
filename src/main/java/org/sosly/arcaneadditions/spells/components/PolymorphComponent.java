@@ -30,7 +30,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -52,7 +51,6 @@ import org.sosly.arcaneadditions.networking.messages.clientbound.SyncPolymorphCa
 
 import javax.annotation.Nullable;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -62,75 +60,62 @@ public class PolymorphComponent extends SpellEffect {
     private static final ResourceLocation reagent = new ResourceLocation("mna:animus_dust");
 
     public PolymorphComponent(ResourceLocation guiIcon) {
-        super(guiIcon, new AttributeValuePair(Attribute.MAGNITUDE, 1.0F, 1.0F, 4.0F, 1.0F, 1.0F));
+        super(guiIcon,
+                new AttributeValuePair(Attribute.MAGNITUDE, 1.0F, 1.0F, 4.0F, 1.0F, 1.0F),
+                new AttributeValuePair(Attribute.DURATION, 30.0F, 30.0F, 300.0F, 15.0F, 5.0F));
     }
 
     @Override
     public ComponentApplicationResult ApplyEffect(SpellSource caster, SpellTarget target, IModifiedSpellPart<SpellEffect> iModifiedSpellPart, SpellContext spellContext) {
-        if (!caster.isPlayerCaster() || target.getLivingEntity() == null || !(target.getEntity() instanceof Player)) {
+        if (!(caster.getPlayer() instanceof ServerPlayer casterPlayer) || !(target.getEntity() instanceof ServerPlayer targetPlayer)) {
             return ComponentApplicationResult.FAIL;
         }
 
-        // get the polymorpher from the compat registry
         IPolymorphProvider polymorpher = CompatRegistry.getPolymorphCompat();
         if (polymorpher == null) {
             return ComponentApplicationResult.FAIL;
         }
 
-        LivingEntity targetEntity = target.getLivingEntity();
-
-        // if the target is already polymorphed, then we are removing that effect
-        if (targetEntity.hasEffect(EffectRegistry.POLYMORPH.get())) {
-            targetEntity.getCapability(PolymorphProvider.POLYMORPH).ifPresent(polymorph -> {
-                        polymorph.setMorphing(true);
-            });
-            targetEntity.removeEffect(EffectRegistry.POLYMORPH.get());
+        if (targetPlayer.hasEffect(EffectRegistry.POLYMORPH.get())) {
+            targetPlayer.getCapability(PolymorphProvider.POLYMORPH).ifPresent(polymorph -> polymorph.setMorphing(true));
+            targetPlayer.removeEffect(EffectRegistry.POLYMORPH.get());
             return ComponentApplicationResult.SUCCESS;
         }
 
-        Level level = targetEntity.level();
-        if (!level.isClientSide()) {
-            // get the phylactery from the target
-            ItemStack phylactery = caster.getHand() == InteractionHand.MAIN_HAND ? targetEntity.getOffhandItem() : targetEntity.getMainHandItem();
-            ServerPlayer casterPlayer = (ServerPlayer)Objects.requireNonNull(caster.getCaster());
-
-            if (!PhylacteryStaff.isFilled(phylactery)) {
-                casterPlayer.sendSystemMessage(Component.translatable("arcaneadditions:components/polymorph.nonphylactery"));
-                return ComponentApplicationResult.NOT_PRESENT;
-            }
-
-            EntityType<? extends Mob> type = PhylacteryStaff.getEntityType(phylactery);
-            if (type == null) {
-                casterPlayer.sendSystemMessage(Component.translatable("arcaneadditions:components/polymorph.nonphylactery"));
-                return ComponentApplicationResult.NOT_PRESENT;
-            } else if (!isFormAllowed(type, iModifiedSpellPart)) {
-                casterPlayer.sendSystemMessage(Component.translatable("arcaneadditions:components/polymorph.notallowed"));
-                return ComponentApplicationResult.FAIL;
-            }
-
-            // configure the polymorph capabilities for the target
-            targetEntity.getCapability(PolymorphProvider.POLYMORPH).ifPresent(polymorph -> {
-                polymorph.setMorphing(true);
-                polymorph.setCaster(caster.getPlayer());
-                polymorph.setComplexity(spellContext.getSpell().getComplexity());
-                polymorph.setHealth(targetEntity.getHealth());
-                PacketHandler.network.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer)targetEntity), new SyncPolymorphCapabilitiesToClient(polymorph));
-            });
-
-            // transform the target into the creature
-            polymorpher.polymorph(casterPlayer, type.create(level));
-
-            // remove bonus health from tiers
-            removeBonusHealth(casterPlayer);
-
-            // apply the polymorph effect
-            MobEffectInstance instance = new MobEffectInstance(EffectRegistry.POLYMORPH.get(), Integer.MAX_VALUE);
-            targetEntity.addEffect(instance);
-            targetEntity.setHealth(targetEntity.getMaxHealth());
-
-            return ComponentApplicationResult.SUCCESS;
+        ItemStack phylactery = caster.getHand() == InteractionHand.MAIN_HAND ? casterPlayer.getOffhandItem() : casterPlayer.getMainHandItem();
+        if (!PhylacteryStaff.isFilled(phylactery)) {
+            casterPlayer.sendSystemMessage(Component.translatable("arcaneadditions:components/polymorph.nonphylactery"));
+            return ComponentApplicationResult.NOT_PRESENT;
         }
-        return ComponentApplicationResult.FAIL;
+
+        EntityType<? extends Mob> type = PhylacteryStaff.getEntityType(phylactery);
+        if (type == null) {
+            casterPlayer.sendSystemMessage(Component.translatable("arcaneadditions:components/polymorph.nonphylactery"));
+            return ComponentApplicationResult.NOT_PRESENT;
+        }
+        if (!isFormAllowed(type, iModifiedSpellPart)) {
+            casterPlayer.sendSystemMessage(Component.translatable("arcaneadditions:components/polymorph.notallowed"));
+            return ComponentApplicationResult.FAIL;
+        }
+
+        targetPlayer.getCapability(PolymorphProvider.POLYMORPH).ifPresent(polymorph -> {
+            polymorph.setMorphing(true);
+            polymorph.setCaster(casterPlayer);
+            polymorph.setComplexity(spellContext.getSpell().getComplexity());
+            polymorph.setHealth(targetPlayer.getHealth());
+            PacketHandler.network.send(PacketDistributor.PLAYER.with(() -> targetPlayer), new SyncPolymorphCapabilitiesToClient(polymorph));
+        });
+
+        Level level = targetPlayer.level();
+        polymorpher.polymorph(targetPlayer, type.create(level));
+        removeBonusHealth(targetPlayer);
+
+        float duration = Math.min(iModifiedSpellPart.getValue(Attribute.DURATION), iModifiedSpellPart.getMaximumValue(Attribute.DURATION));
+        MobEffectInstance instance = new MobEffectInstance(EffectRegistry.POLYMORPH.get(), (int) (duration * 20.0F));
+        targetPlayer.addEffect(instance);
+        targetPlayer.setHealth(targetPlayer.getMaxHealth());
+
+        return ComponentApplicationResult.SUCCESS;
     }
 
     private boolean isFormAllowed(EntityType<? extends Mob> type, IModifiedSpellPart<SpellEffect> iModifiedSpellPart) {

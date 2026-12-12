@@ -93,34 +93,36 @@ public class PolymorphEvents {
 
     @SubscribeEvent
     public static void onPotionRemoved(MobEffectEvent.Remove event) {
-        runOnEffect(event, (instance, entity) -> {
-            if (!(entity instanceof Player)) return; // for now, we can't affect non-players
+        revertPolymorph(event);
+    }
 
-            // demorph the target
-            if (!event.getEntity().level().isClientSide()) {
-                // get the polymorpher from the compat registry
-                IPolymorphProvider polymorpher = CompatRegistry.getPolymorphCompat();
-                if (polymorpher == null) {
-                    return;
-                }
-
-                // unpolymorph the target
-                polymorpher.unpolymorph((ServerPlayer) event.getEntity());
-
-                // reset the target's health
-                PolymorphComponent.resetBonusHealth((ServerPlayer) event.getEntity());
-
-                entity.getCapability(PolymorphProvider.POLYMORPH).ifPresent(polymorph -> {
-                    entity.setHealth(polymorph.getHealth());
-                    polymorph.reset();
-                });
-            }
-        });
+    @SubscribeEvent
+    public static void onPotionExpired(MobEffectEvent.Expired event) {
+        revertPolymorph(event);
     }
 
     @SubscribeEvent
     public static void onPlayerAttack(AttackEntityEvent event) {
         handleRestrictedActions(event);
+    }
+
+    private static void revertPolymorph(MobEffectEvent event) {
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance == null || !(instance.getEffect() instanceof PolymorphEffect) || !(event.getEntity() instanceof ServerPlayer player)) {
+            return;
+        }
+
+        IPolymorphProvider polymorpher = CompatRegistry.getPolymorphCompat();
+        if (polymorpher == null) {
+            return;
+        }
+
+        polymorpher.unpolymorph(player);
+        PolymorphComponent.resetBonusHealth(player);
+        player.getCapability(PolymorphProvider.POLYMORPH).ifPresent(polymorph -> {
+            player.setHealth(polymorph.getHealth());
+            polymorph.reset();
+        });
     }
 
     private static void handleRestrictedActions(LivingEvent event) {
