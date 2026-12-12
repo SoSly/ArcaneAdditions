@@ -4,8 +4,8 @@
 
   "arcaneadditions:components/astral_projection": "Astral Projection(아스트랄 프로젝션)",
   "arcaneadditions:components/astral_projection.desc.delay": "이 컴포넌트를 적용하기 전의 지연 시간(초)입니다.",
-  "arcaneadditions:components/astral_projection.desc.duration": "투영의 최대 지속 시간입니다. 스페이스를 두 번 눌러 일찍 종료할 수 있습니다.",
-  "arcaneadditions:components/astral_projection.desc.magnitude": "Magnitude(강도) 1포인트마다 시전자에게 적용되는 물리 법칙의 제한이 줄어듭니다.",
+  "arcaneadditions:components/astral_projection.desc.duration": "투영의 최대 지속 시간입니다. 공격 키(기본값: 마우스 왼쪽 버튼)를 눌러 일찍 종료할 수 있습니다.",
+  "arcaneadditions:components/astral_projection.desc.magnitude": "강도가 2 이상이면 점프 키를 빠르게 두 번 눌러 비행을 켜거나 끌 수 있습니다. 강도가 3이면 비행 중 블록을 통과할 수 있지만, 단단한 블록에서 벗어나야 비행을 끌 수 있습니다.",
   "arcaneadditions:components/astral_projection.desc.speed": "투영체가 1초에 이동할 수 있는 블록 수입니다.",
   "arcaneadditions:components/counterspell": "Counterspell(카운터스펠)",
   "arcaneadditions:components/counterspell.desc.delay": "이 컴포넌트를 적용하기 전의 지연 시간(초)입니다.",
@@ -79,6 +79,7 @@
   "item.arcaneadditions.soulsearchers_lens.experience": "이 생물을 연구하는 데 필요한 경험이 부족합니다.",
   "item.arcaneadditions.soulsearchers_lens.nonphylactery": "이 생물을 연구하려면 다른 손에 비어 있거나 일부 채워진 관련 크리스탈 성물함이 필요합니다.",
 
+  "gui.arcaneadditions.astral_projection.exit": "공격 키를 눌러 종료",
   "gui.arcaneadditions.familiar.owner": "소유자",
   "gui.arcaneadditions.familiar.type": "유형",
   "gui.arcaneadditions.familiar.health": "체력",

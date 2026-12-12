@@ -4,8 +4,8 @@
 
   "arcaneadditions:components/astral_projection": "星体投射",
   "arcaneadditions:components/astral_projection.desc.delay": "此组件生效之前的延迟（以秒为单位）。",
-  "arcaneadditions:components/astral_projection.desc.duration": "投射的最大持续时间。可以通过双击空格键提前结束。",
-  "arcaneadditions:components/astral_projection.desc.magnitude": "每个等级的魔力减少施法者受到物理限制的程度。",
+  "arcaneadditions:components/astral_projection.desc.duration": "投射的最大持续时间。按攻击键（默认鼠标左键）可提前结束投射。",
+  "arcaneadditions:components/astral_projection.desc.magnitude": "强度达到 2 时，连按两次跳跃键即可切换飞行。强度达到 3 时，飞行中可以穿过方块，但必须离开实体方块才能关闭飞行。",
   "arcaneadditions:components/astral_projection.desc.speed": "你的投射每秒可以移动的方块数。",
   "arcaneadditions:components/counterspell": "法术反制",
   "arcaneadditions:components/counterspell.desc.delay": "此组件生效之前的延迟（以秒为单位）。",
@@ -77,5 +77,7 @@
   "item.arcaneadditions.soulsearchers_lens.confusion": "你透过棱镜观察了一下其他生物，但没有出现什么特别的效果。你需要学习更多的知识，才能进一步使用这一棱镜。",
   "item.arcaneadditions.soulsearchers_lens.distance": "我必须待在这个生物的身边，才能研究它。",
   "item.arcaneadditions.soulsearchers_lens.experience": "我无法满足研究这种生物所需要的经验、",
-  "item.arcaneadditions.soulsearchers_lens.nonphylactery": "我需要在另一只手上拿着一枚已填充的水晶护符，才能研究这一生物。"
+  "item.arcaneadditions.soulsearchers_lens.nonphylactery": "我需要在另一只手上拿着一枚已填充的水晶护符，才能研究这一生物。",
+
+  "gui.arcaneadditions.astral_projection.exit": "按攻击键退出"
 }

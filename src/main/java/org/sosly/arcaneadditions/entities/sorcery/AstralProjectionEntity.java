@@ -7,11 +7,13 @@
 
 package org.sosly.arcaneadditions.entities.sorcery;
 
+import com.mna.effects.EffectInit;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -28,7 +30,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 public class AstralProjectionEntity extends Mob {
+    private static final byte GROUNDED = 0;
+    private static final byte FLYING = 1;
+    private static final byte PHASING = 2;
     private static final EntityDataAccessor<Optional<UUID>> RENDER_AS_UUID;
+    private static final EntityDataAccessor<Byte> FLIGHT_MODE;
     private Player cachedController;
 
     public AstralProjectionEntity(EntityType<? extends Mob> type, Level level) {
@@ -38,6 +44,21 @@ public class AstralProjectionEntity extends Mob {
     public AstralProjectionEntity(Player controller, Level level) {
         this(EntityRegistry.ASTRAL_PROJECTION.get(), level);
         this.setPlayer(controller);
+    }
+
+    public static Optional<AstralProjectionEntity> getActive(ServerPlayer controller) {
+        if (!controller.hasEffect(EffectInit.POSSESSION.get()) || !controller.hasEffect(EffectRegistry.ASTRAL_PROJECTION.get())) {
+            return Optional.empty();
+        }
+
+        int entityId = controller.getPersistentData().getInt("posessed_entity_id");
+        if (!(controller.level().getEntity(entityId) instanceof AstralProjectionEntity projection)
+                || !projection.isAlive() || projection.getPlayer() != controller
+                || !projection.hasEffect(EffectRegistry.ASTRAL_PROJECTION.get())) {
+            return Optional.empty();
+        }
+
+        return Optional.of(projection);
     }
 
     public Player getPlayer() {
@@ -59,9 +80,43 @@ public class AstralProjectionEntity extends Mob {
         this.entityData.set(RENDER_AS_UUID, Optional.of(controller.getUUID()));
     }
 
+    @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(RENDER_AS_UUID, Optional.empty());
+        this.entityData.define(FLIGHT_MODE, GROUNDED);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        if (FLIGHT_MODE.equals(accessor)) {
+            this.noPhysics = this.entityData.get(FLIGHT_MODE) == PHASING;
+        }
+    }
+
+    @Override
+    public boolean isNoGravity() {
+        // MnA's possession movement clears the vanilla no-gravity flag on landing.
+        return this.entityData.get(FLIGHT_MODE) != GROUNDED;
+    }
+
+    public void toggleFlight() {
+        float magnitude = this.getPersistentData().getFloat("astral_magnitude");
+        if (this.level().isClientSide() || magnitude < 2.0F) {
+            return;
+        }
+
+        byte mode = this.entityData.get(FLIGHT_MODE);
+        if (mode == PHASING && this.level().getBlockCollisions(this, this.getBoundingBox()).iterator().hasNext()) {
+            return;
+        }
+
+        byte nextMode = GROUNDED;
+        if (mode == GROUNDED) {
+            nextMode = magnitude >= 3.0F ? PHASING : FLYING;
+        }
+        this.entityData.set(FLIGHT_MODE, nextMode);
     }
 
     public static AttributeSupplier.Builder getGlobalAttributes() {
@@ -100,5 +155,6 @@ public class AstralProjectionEntity extends Mob {
 
     static {
         RENDER_AS_UUID = SynchedEntityData.defineId(AstralProjectionEntity.class, EntityDataSerializers.OPTIONAL_UUID);
+        FLIGHT_MODE = SynchedEntityData.defineId(AstralProjectionEntity.class, EntityDataSerializers.BYTE);
     }
 }

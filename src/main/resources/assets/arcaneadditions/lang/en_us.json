@@ -4,8 +4,8 @@
 
   "arcaneadditions:components/astral_projection": "Astral Projection",
   "arcaneadditions:components/astral_projection.desc.delay": "A delay in seconds before applying this component.",
-  "arcaneadditions:components/astral_projection.desc.duration": "The maximum duration of the projection.  Can be ended early by double tapping space.",
-  "arcaneadditions:components/astral_projection.desc.magnitude": "Each point of magnitude reduces the limitations of physics on the caster.",
+  "arcaneadditions:components/astral_projection.desc.duration": "The maximum duration of the projection. Press Attack (left-click by default) to end it early.",
+  "arcaneadditions:components/astral_projection.desc.magnitude": "At magnitude 2 or higher, double-tap Jump to toggle flight. At magnitude 3, you can pass through blocks while flying, but must be clear of solid blocks to stop flying.",
   "arcaneadditions:components/astral_projection.desc.speed": "The number of blocks your projection can travel in a second.",
   "arcaneadditions:components/counterspell": "Counterspell",
   "arcaneadditions:components/counterspell.desc.delay": "A delay in seconds before applying this component.",
@@ -79,6 +79,7 @@
   "item.arcaneadditions.soulsearchers_lens.experience": "I lack the required experience to study this creature.",
   "item.arcaneadditions.soulsearchers_lens.nonphylactery": "I need an empty or partially filled relevant Crystal Phylactery in my other hand to study this creature.",
 
+  "gui.arcaneadditions.astral_projection.exit": "Press Attack to exit",
   "gui.arcaneadditions.familiar.owner": "Owner",
   "gui.arcaneadditions.familiar.type": "Type",
   "gui.arcaneadditions.familiar.health": "Health",

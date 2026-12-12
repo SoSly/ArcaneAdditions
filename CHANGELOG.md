@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
 - Removed bats from the default familiar and polymorph lists. Existing server configs are unchanged.
 - Self and Touch Polymorph now last 30 seconds by default. Each Duration step adds 15 seconds and 5 complexity, up to 300 seconds. Mana upkeep can still end the effect early.
+- Astral Projection now starts with flight off. Double-tap Jump to toggle flight at magnitude 2 or higher, and press Attack to return to your body. At magnitude 3, you can phase through blocks while flying, but must clear solid blocks before switching flight off. While projecting, the HUD shows the new exit control and hides first-person hands and held items.
 
 ### Fixed
 - Corrected the Ritual of the Little Friend Codex entry and missing-item message to name the Crystalline Cage. The Codex also explains how to fill it with Crystallize.

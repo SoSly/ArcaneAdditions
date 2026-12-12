@@ -79,14 +79,7 @@ public class AstralProjectionComponent extends PotionEffectComponent {
         controller.getPersistentData().putInt("astral_entity_id", projection.getId());
 
         projection.setSpeed(mods.getValue(Attribute.SPEED));
-        if (mods.getValue(Attribute.MAGNITUDE) > 1.0F) {
-            projection.setOnGround(false);
-            projection.setNoGravity(true);
-        }
         projection.setInvulnerable(true);
-        if (mods.getValue(Attribute.MAGNITUDE) > 2.0F) {
-            projection.noPhysics = true;
-        }
         level.addFreshEntity(projection);
         target.overrideSpellTarget(projection);
 

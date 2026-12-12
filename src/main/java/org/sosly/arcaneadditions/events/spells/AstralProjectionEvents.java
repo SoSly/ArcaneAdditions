@@ -22,22 +22,11 @@ import net.minecraftforge.fml.common.Mod;
 import org.sosly.arcaneadditions.ArcaneAdditions;
 import org.sosly.arcaneadditions.effects.EffectRegistry;
 import org.sosly.arcaneadditions.effects.neutral.AstralProjectionEffect;
-import org.sosly.arcaneadditions.entities.sorcery.AstralProjectionEntity;
 
 import java.util.Collection;
 
 @Mod.EventBusSubscriber(modid = ArcaneAdditions.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class AstralProjectionEvents {
-
-    @SubscribeEvent
-    public static void onProjectionMoved(net.minecraftforge.event.entity.living.LivingEvent event) {
-        if (event.getEntity() instanceof AstralProjectionEntity projection) {
-            if (projection.onGround() && projection.getPersistentData().getFloat("astral_magnitude") > 1.0F) {
-                projection.setOnGround(false);
-                projection.setNoGravity(true);
-            }
-        }
-    }
 
     @SubscribeEvent
     public static void onPotionRemoved(MobEffectEvent.Remove event) {
