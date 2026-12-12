@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated Crafted Core to 5.8.3.
 - Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
 
+### Fixed
+- Corrected the Ritual of the Little Friend Codex entry to name the Crystalline Cage and explain how to fill it with Crystallize (#148).
+
 ## [1.20.1-forge-1.10.0](https://github.com/SoSly/ArcaneAdditions/releases/tag/1.20.1-forge-1.10.0)
 
 ### Added
