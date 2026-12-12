@@ -8,20 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased](https://github.com/SoSly/ArcaneAdditions/tree/1.20.1)
 
 ### Added
-- Added Korean localization for the mod and Codex (thanks to @leejihoon1592, #151).
+- Added Korean localization for the mod and Codex (thanks to @leejihoon1592).
 
 ### Changed
 - Updated Mana and Artifice to 4.0.0 alpha and added its required TerraBlender dependency.
 - Updated Woodwalkers to 5.8.13.
 - Updated Crafted Core to 5.8.3.
 - Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
-- Removed bats from the default familiar and polymorph lists. Existing server configs are unchanged (#149).
+- Removed bats from the default familiar and polymorph lists. Existing server configs are unchanged.
+- Self and Touch Polymorph now last 30 seconds by default. Each Duration step adds 15 seconds and 5 complexity, up to 300 seconds. Mana upkeep can still end the effect early.
 
 ### Fixed
-- Corrected the Ritual of the Little Friend Codex entry and missing-item message to name the Crystalline Cage (#148). The Codex also explains how to fill it with Crystallize.
+- Corrected the Ritual of the Little Friend Codex entry and missing-item message to name the Crystalline Cage. The Codex also explains how to fill it with Crystallize.
 - Corrected the Polymorph dependency note and the Strip and Transfuse recipe links in the Codex.
-- Fixed Touch → Polymorph to choose the form from the caster's Crystal Phylactery and apply the transformation and temporary health changes to the target (#152).
-- Self and Touch Polymorph now last 30 seconds by default. Each Duration step adds 15 seconds and 5 complexity, up to 300 seconds. Mana upkeep can still end the effect early.
+- Fixed Touch → Polymorph to choose the form from the caster's Crystal Phylactery and apply the transformation and temporary health changes to the target.
 
 ## [1.20.1-forge-1.10.0](https://github.com/SoSly/ArcaneAdditions/releases/tag/1.20.1-forge-1.10.0)
 
