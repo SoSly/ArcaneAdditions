@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased](https://github.com/SoSly/ArcaneAdditions/tree/1.20.1)
+
+### Changed
+- Updated Mana and Artifice to 4.0.0 alpha and added its required TerraBlender dependency.
+- Updated Woodwalkers to 5.8.13.
+- Updated Crafted Core to 5.8.3.
+- Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
+
+### Fixed
+- Corrected the Ritual of the Little Friend Codex entry to name the Crystalline Cage and explain how to fill it with Crystallize (#148).
+
 ## [1.20.1-forge-1.10.0](https://github.com/SoSly/ArcaneAdditions/releases/tag/1.20.1-forge-1.10.0)
 
 ### Added

@@ -1,0 +1,95 @@
+import java.nio.file.Files
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+repositories {
+    maven {
+        url = 'https://maven.fabricmc.net/'
+        content { includeModule 'net.fabricmc', 'tiny-remapper' }
+    }
+}
+
+def remapper = configurations.detachedConfiguration(
+        dependencies.create('net.fabricmc:tiny-remapper:0.15.0:fat@jar'))
+def mappings = providers.provider { tasks.named('createMcpToSrg').get().output.get().asFile }
+def forgeCoordinate = "net.neoforged:forge:${minecraft_version}-${api_version}".toString()
+def srgForge = providers.provider {
+    def downloader = project.buildscript.classLoader.loadClass('net.minecraftforge.gradle.common.util.MavenArtifactDownloader')
+    def jar = downloader.generate(project, forgeCoordinate, false)
+    if (!jar?.isFile()) {
+        throw new GradleException("Cannot remap dev mixins: missing SRG Minecraft jar for ${forgeCoordinate}.")
+    }
+    jar
+}
+
+def remapMod = { String name, String module, String fileId ->
+    def inputJar = providers.provider {
+        def matches = configurations.runtimeClasspath.incoming.artifacts.artifacts.findAll { artifact ->
+            def id = artifact.id.componentIdentifier
+            id instanceof ModuleComponentIdentifier && id.group == 'curse.maven' &&
+                    id.module == module && id.version.startsWith("${fileId}_mapped_")
+        }
+        if (matches.size() != 1) {
+            throw new GradleException("Cannot remap ${name} dev mixins: expected one ForgeGradle-mapped curse.maven:${module}:${fileId} runtime jar, found ${matches.size()}.")
+        }
+        matches.first().file
+    }
+    def outputJar = layout.buildDirectory.file("dev-mixin-remap/${module}-${fileId}.jar")
+    def remapTask = tasks.register("remap${name}DevMixins", JavaExec) {
+        dependsOn 'createMcpToSrg'
+        classpath = remapper
+        mainClass = 'net.fabricmc.tinyremapper.Main'
+        javaLauncher = javaToolchains.launcherFor(java.toolchain)
+        inputs.file(inputJar).withPropertyName('modJar')
+        inputs.file(mappings).withPropertyName('mappings')
+        inputs.file(srgForge).withPropertyName('srgMinecraft')
+        outputs.file(outputJar)
+
+        doFirst {
+            def destination = outputJar.get().asFile
+            Files.deleteIfExists(destination.toPath())
+            // ForgeGradle's TSRG lists fields without descriptors; its SRG field names are unique.
+            setArgs([inputJar.get(), destination, mappings.get(), 'right', 'left', srgForge.get(),
+                     '--mixin', '--ignorefielddesc'].collect { it.toString() })
+        }
+        doLast {
+            if (!outputJar.get().asFile.isFile()) {
+                throw new GradleException("Cannot remap ${name} dev mixins: Tiny Remapper did not produce ${outputJar.get().asFile}.")
+            }
+        }
+    }
+    [input: inputJar, output: outputJar, task: remapTask]
+}
+
+def remaps = [
+        remapMod('CraftedCore', "crafted-core-${crafted_core_projectId}", crafted_core_fileId),
+        remapMod('Woodwalkers', "woodwalkers-${woodwalkers_projectId}", woodwalkers_fileId)
+]
+
+tasks.matching { it.name == 'runClient' }.configureEach { client ->
+    client.dependsOn(remaps.collect { it.task })
+    client.doFirst {
+        def main = sourceSets.main
+        def runtime = main.runtimeClasspath.files
+        def replacements = remaps.collectEntries { [(it.input.get()): it.output.get().asFile] }
+        replacements.each { original, translated ->
+            if (!runtime.contains(original) || !translated.isFile()) {
+                throw new GradleException("Cannot launch the dev client: unable to replace ${original.name} with ${translated}.")
+            }
+        }
+
+        // ForgeGradle appends the run's source-set classpaths when it launches; substitute only this run's view of main.
+        def run = client.runConfig.get()
+        def modSources = run.mods.getByName(mod_id).sources
+        if (!modSources.contains(main)) {
+            throw new GradleException('Cannot launch the dev client: ForgeGradle no longer lists the main source set for Arcane Additions.')
+        }
+        def clientSource = [
+                getName: { main.name },
+                getOutput: { main.output },
+                getClassesTaskName: { main.classesTaskName },
+                getRuntimeClasspath: { files(runtime.collect { replacements.getOrDefault(it, it) }) }
+        ] as SourceSet
+        modSources.replaceAll { it == main ? clientSource : it }
+        run.sources.replaceAll { it == main ? clientSource : it }
+    }
+}

@@ -309,14 +309,21 @@
         "value": "",
         "json": [
           {
-            "text": "This ritual calls forth a fey, demon, soul, or spirit and shapes its body based on a "
+            "text": "This ritual calls forth a fey, demon, soul, or spirit and shapes its body using a filled "
           },
           {
-            "text": "Phylactery ",
+            "text": "Crystalline Cage",
             "color": "blue"
           },
           {
-            "text": "which I have provided."
+            "text": ". I can fill the cage by capturing a creature with a "
+          },
+          {
+            "text": "Crystallize",
+            "color": "blue"
+          },
+          {
+            "text": " spell."
           },
           {
             "text": "\n\n"
