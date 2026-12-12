@@ -155,7 +155,7 @@
         "type": "text",
         "json": [
           {
-            "text": "我可以利用水的可变性来改变自己的基本形态。 首先，我需要将我想成为的生物的精华充入水晶护符中。然后，我一只手拿着法术，另一只手拿着护符。护符内的精华决定了你变形的对象。\n\n增强过后的法术效果，可以让我变身为更强大的形态。\n\n(注意：如果没有加载模组 Budschie's Morph，这个构件将不可用）。"
+            "text": "我可以利用水的可变性来改变自己的基本形态。 首先，我需要将我想成为的生物的精华充入水晶护符中。然后，我一只手拿着法术，另一只手拿着护符。护符内的精华决定了你变形的对象。\n\n增强过后的法术效果，可以让我变身为更强大的形态。\n\n（注意：如果未安装 Woodwalkers 模组，则无法使用此构件。）"
           }
         ]
       }
@@ -191,11 +191,11 @@
     "related_recipes": [
       {
         "type": "spell_part",
-        "location": "arcaneadditions:components/path"
+        "location": "arcaneadditions:components/strip"
       }
     ]
   },
-  "Component: Tranfuse": {
+  "Component: Transfuse": {
     "index": 2,
     "category": "sorcery",
     "sections": [
@@ -215,7 +215,7 @@
     "related_recipes": [
       {
         "type": "spell_part",
-        "location": "arcaneadditions:components/tranfuse"
+        "location": "arcaneadditions:components/transfuse"
       }
     ]
   },

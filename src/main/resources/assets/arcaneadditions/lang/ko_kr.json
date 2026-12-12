@@ -47,7 +47,7 @@
   "arcaneadditions:rituals/bind_familiar": "작은 친구의 의식",
   "arcaneadditions:rituals/bind_familiar.already_bound": "이전 사역마를 돌려보냈습니다.",
   "arcaneadditions:rituals/bind_familiar.invalid_familiar": "그 유형의 사역마는 귀속시킬 수 없습니다.",
-  "arcaneadditions:rituals/bind_familiar.no_crystal": "채워진 포획 수정이 없으면 이 의식은 작동하지 않습니다.",
+  "arcaneadditions:rituals/bind_familiar.no_crystal": "이 의식을 치르려면 생물이 갇힌 크리스탈 케이지가 필요합니다.",
   "arcaneadditions:rituals/bind_familiar.failed": "사역마를 세계에 소환하지 못했습니다.",
   "arcaneadditions:rituals/bind_familiar.success": "%s 사역마를 귀속시켰습니다.",
 
