@@ -36,7 +36,7 @@ public class ServerConfig {
             .comment("A list of entity types that can be bound as familiars.")
             .translation("config.arcaneadditions.familiars")
             .define("familiars", List.of(
-                    "minecraft:bat", "minecraft:cat", "minecraft:parrot", "minecraft:fox",
+                    "minecraft:cat", "minecraft:parrot", "minecraft:fox",
                     "minecraft:rabbit", "minecraft:chicken", "minecraft:allay"
             ), ServerConfig::isValidEntityList);
 
@@ -306,7 +306,7 @@ public class ServerConfig {
         ));
 
         tier2polymorphs.addAll(Arrays.asList(
-                "minecraft:axolotl", "minecraft:bat", "minecraft:bee", "minecraft:cave_spider", "minecraft:cod",
+                "minecraft:axolotl", "minecraft:bee", "minecraft:cave_spider", "minecraft:cod",
                 "minecraft:dolphin", "minecraft:mooshroom", "minecraft:parrot", "minecraft:pufferfish", "minecraft:salmon",
                 "minecraft:polar_bear", "minecraft:squid", "minecraft:tropical_fish", "minecraft:turtle"
         ));

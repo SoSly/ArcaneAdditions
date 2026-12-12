@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated Woodwalkers to 5.8.13.
 - Updated Crafted Core to 5.8.3.
 - Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
+- Removed bats from the default familiar and polymorph lists. Existing server configs are unchanged (#149).
 
 ### Fixed
 - Corrected the Ritual of the Little Friend Codex entry and missing-item message to name the Crystalline Cage (#148). The Codex also explains how to fill it with Crystallize.
