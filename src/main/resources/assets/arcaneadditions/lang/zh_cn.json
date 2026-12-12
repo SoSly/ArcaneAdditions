@@ -47,7 +47,7 @@
   "arcaneadditions:rituals/bind_familiar": "伙伴仪式",
   "arcaneadditions:rituals/bind_familiar.already_bound": "你之前的伙伴已被解散。",
   "arcaneadditions:rituals/bind_familiar.invalid_familiar": "你不能绑定那种类型的伙伴。",
-  "arcaneadditions:rituals/bind_familiar.no_phylactery": "没有填充的水晶护符，此仪式无法进行",
+  "arcaneadditions:rituals/bind_familiar.no_crystal": "进行此仪式需要一个装有生物的晶体之笼。",
   "arcaneadditions:rituals/bind_familiar.failed": "你的伙伴无法被召唤到世界中。",
   "arcaneadditions:rituals/bind_familiar.success": "你绑定了一个%s的伙伴。",
 

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/SoSly/ArcaneAdditions/tree/1.20.1)
 
+### Added
+- Added Korean localization for the mod and Codex (thanks to @leejihoon1592, #151).
+
 ### Changed
 - Updated Mana and Artifice to 4.0.0 alpha and added its required TerraBlender dependency.
 - Updated Woodwalkers to 5.8.13.
@@ -14,7 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
 
 ### Fixed
-- Corrected the Ritual of the Little Friend Codex entry to name the Crystalline Cage and explain how to fill it with Crystallize (#148).
+- Corrected the Ritual of the Little Friend Codex entry and missing-item message to name the Crystalline Cage (#148). The Codex also explains how to fill it with Crystallize.
+- Corrected the Polymorph dependency note and the Strip and Transfuse recipe links in the Codex.
 
 ## [1.20.1-forge-1.10.0](https://github.com/SoSly/ArcaneAdditions/releases/tag/1.20.1-forge-1.10.0)
 
