@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Corrected the Ritual of the Little Friend Codex entry and missing-item message to name the Crystalline Cage. The Codex also explains how to fill it with Crystallize.
 - Corrected the Polymorph dependency note and the Strip and Transfuse recipe links in the Codex.
 - Fixed Touch → Polymorph to choose the form from the caster's Crystal Phylactery and apply the transformation and temporary health changes to the target.
+- Tree Stride now prefers the nearest spot with room to stand on solid ground in a 5×5×5 cube around the saved tree root. If it finds none, it uses the original landing position.
 
 ## [1.20.1-forge-1.10.0](https://github.com/SoSly/ArcaneAdditions/releases/tag/1.20.1-forge-1.10.0)
 
