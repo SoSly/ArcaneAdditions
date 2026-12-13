@@ -20,9 +20,7 @@ Look up the new spells and rituals in the in-game **Codex Arcana** for recipes a
 
 ## Installation
 
-Use **Minecraft 1.20.1**, **Java 17**, and **Forge 47.1 or newer (below 48)**. Put the [Arcane Additions JAR](https://github.com/SoSly/ArcaneAdditions/releases), **Mana and Artifice**, **Curios API**, and **GeckoLib** in your `mods` folder. For multiplayer, install them on both the client and server. Woodwalkers and its dependencies are optional and only needed for Polymorph.
-
-Arcane Additions **1.10.0** was built for **Mana and Artifice 3.1.11**. The current development branch targets **Mana and Artifice 4.0.0 alpha**, which also requires **TerraBlender**.
+Use **Minecraft 1.20.1**, **Java 17**, and **Forge 47.1 or newer (below 48)**. Put the [Arcane Additions JAR](https://github.com/SoSly/ArcaneAdditions/releases) and **Mana and Artifice 4.0** in your `mods` folder. For multiplayer, install them on both the client and server. Woodwalkers and its dependencies are optional and only needed for Polymorph.
 
 ## Development
 

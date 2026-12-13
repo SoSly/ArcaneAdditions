@@ -5,13 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/SoSly/ArcaneAdditions/tree/1.20.1)
+## [1.20.1-forge-1.11.0-alpha-1](https://github.com/SoSly/ArcaneAdditions/releases/tag/1.20.1-forge-1.11.0-alpha-1)
 
 ### Added
 - Added Korean localization for the mod and Codex (thanks to @leejihoon1592).
 
 ### Changed
-- Updated Mana and Artifice to 4.0.0 alpha and added its required TerraBlender dependency.
+- Arcane Additions now requires Mana and Artifice 4.0.
 - Updated Woodwalkers to 5.8.13.
 - Updated Crafted Core to 5.8.3.
 - Remapped Woodwalkers and Crafted Core mixin targets for Gradle's dev client only.
